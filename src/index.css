@@ -1,0 +1,24 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+.countdown-decoration {
+  color: #b08d45 !important;
+  font-size: 22px !important;
+  letter-spacing: 8px !important;
+  margin-bottom: 12px !important;
+}
