@@ -103,9 +103,8 @@ function App() {
             the beginning of our forever.
           </p>
 
-          <div className="wedding-date">
-            28 February 2027
-          </div>
+          <p className="hero-date">28 February 2027</p>
+          <p className="hero-day">Sunday</p>
 
           <p className="venue-name">
             Ganraj Function Hall, Bhokar
@@ -119,6 +118,8 @@ function App() {
 
       {/* Event Schedule */}
       <div className="section-divider">✦　❖　✦</div>
+
+
       <section className="events">
         <h2>Wedding Celebrations</h2>
 
@@ -127,15 +128,17 @@ function App() {
           <div className="event-card">
             <div className="event-icon">🌼</div>
             <h3>Haldi Ceremony</h3>
-            <p>24 February 2027</p>
-            <p>7:00 PM</p>
+            <p className="event-date">24 February 2027</p>
+            <p className="event-day">Wednesday</p>
+            <p>11:00 AM</p>
             <p>Home Sweet Home, Digras</p>
           </div>
 
           <div className="event-card">
             <div className="event-icon">🌿</div>
             <h3>Mehendi Ceremony</h3>
-            <p>26 February 2027</p>
+            <p className="event-date">26 February 2027</p>
+            <p className="event-day">Friday</p>
             <p>7:00 PM</p>
             <p>Home Sweet Home, Digras</p>
           </div>
@@ -143,37 +146,37 @@ function App() {
           <div className="event-card">
             <div className="event-icon">💍</div>
             <h3>Wedding Ceremony</h3>
-            <p>28 February 2027</p>
+            <p className="event-date">28 February 2027</p>
+            <p className="event-day">Sunday</p>
             <p>11:00 AM</p>
             <p>Ganraj Function Hall, Bhokar</p>
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Ganraj+Function+Hall+Bhokar"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="map-button"
-            >
-              Get Wedding Directions
-            </a>
+
+            <div className="scroll-hint">
+              <span>Get Directions</span>
+              <span className="down-arrow">↓</span>
+              <small>Scroll down to find venue locations</small>
+            </div>
           </div>
 
           <div className="event-card">
             <div className="event-icon">✨</div>
             <h3>Reception</h3>
-            <p>2 March 2027</p>
+            <p className="event-date">2 March 2027</p>
+            <p className="event-day">Tuesday</p>
             <p>8:00 PM</p>
-            <p>Ayushaman Hall, Digras</p>
-            <a
-              href="https://maps.app.goo.gl/c2qkWrucGmoa5hwaA"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="map-button"
-            >
-              Get Reception Directions
-            </a>
+            <p>Aayushaman Hall, Digras</p>
+
+            <div className="scroll-hint">
+              <span>Get Directions</span>
+              <span className="down-arrow">↓</span>
+              <small>Scroll down to find venue locations</small>
+            </div>
           </div>
 
         </div>
       </section>
+
+
 
 
       <WeddingCountdown />
