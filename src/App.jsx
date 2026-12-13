@@ -1,16 +1,41 @@
-import weddingCouple from './assets/wedding-couple.png';
 import './App.css';
 import { useState, useEffect } from 'react';
+import { weddingDetails } from './weddingData';
+
+function convertTo24Hour(time) {
+  const parts = time.split(' ');
+  const timePart = parts[0];
+  const period = parts[1];
+
+  let timeValues = timePart.split(':');
+  let hours = Number(timeValues[0]);
+  let minutes = Number(timeValues[1]);
+
+  if (period === 'PM' && hours !== 12) {
+    hours = hours + 12;
+  }
+
+  if (period === 'AM' && hours === 12) {
+    hours = 0;
+  }
+
+  return (
+    String(hours).padStart(2, '0') +
+    ':' +
+    String(minutes).padStart(2, '0') +
+    ':00'
+  );
+}
 
 
-
-function WeddingCountdown() {
-  const weddingDate = new Date("2027-02-28T00:00:00").getTime();
+function WeddingCountdown({ weddingDate, weddingTime }) {
+  const targetDate = new Date(
+    `${weddingDate}T${convertTo24Hour(weddingTime)}`
+  ).getTime();
 
   const calculateTime = () => {
     const now = new Date().getTime();
-    const difference = weddingDate - now;
-
+    const difference = targetDate - now;
     if (difference <= 0) {
       return {
         days: 0,
@@ -41,8 +66,8 @@ function WeddingCountdown() {
   return (
     <section className="countdown">
       <p className="countdown-decoration">✦ ✧ ✦</p>
-      <h2>The Big Day Awaits</h2>
-      <p>Counting every moment until we say "I do"</p>
+      <h2>{weddingDetails.website.countdownHeading}</h2>
+      <p>{weddingDetails.website.countdownMessage}</p>
 
       <div className="countdown-container">
         <div className="countdown-box">
@@ -79,39 +104,58 @@ function App() {
 
       {/* Navigation */}
       <nav className="navbar">
-        <h2>InviteFlow</h2>
-        <span>Wedding Invitation</span>
+        <h2>{weddingDetails.groom} & {weddingDetails.bride}</h2>
+        <span>{weddingDetails.website.navbarSubtitle}</span>
       </nav>
 
       {/* Main Invitation */}
       <section className="hero">
         <div className="hero-image">
-          <img src={weddingCouple} alt="Vishal and Vaishnavi" />
+          <img
+            src={weddingDetails.image}
+            alt={`${weddingDetails.groom} and ${weddingDetails.bride}`}
+          />
         </div>
 
         <div className="hero-content">
-          <p className="hero-label">THE WEDDING INVITATION</p>
+          <p className="hero-label">
+            {weddingDetails.website.heroLabel}
+          </p>
 
           <p className="welcome-text">
-            Together with our families
+            {weddingDetails.website.welcomeText}
           </p>
 
-          <h1>Vishal <span>&</span> Vaishnavi</h1>
+          <h1>
+            {weddingDetails.groom} <span>&</span> {weddingDetails.bride}
+          </h1>
 
           <p className="invitation-text">
-            We joyfully invite you to celebrate
-            the beginning of our forever.
+            {weddingDetails.invitationMessage}
           </p>
 
-          <p className="hero-date">28 February 2027</p>
-          <p className="hero-day">Sunday</p>
+          <p className="hero-date">
+            {new Date(`${weddingDetails.weddingDate}T00:00:00`).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric'
+            })}
+          </p>
+
+          <p className="hero-day">
+            {new Date(`${weddingDetails.weddingDate}T00:00:00`).toLocaleDateString('en-GB', {
+              weekday: 'long'
+            })}
+          </p>
 
           <p className="venue-name">
-            Ganraj Function Hall, Bhokar
+            {weddingDetails.events.find(
+              (event) => event.type === 'wedding'
+            )?.venue}
           </p>
 
           <button className="invite-button">
-            Save the Date
+            {weddingDetails.website.saveDateButton}
           </button>
         </div>
       </section>
@@ -121,109 +165,99 @@ function App() {
 
 
       <section className="events">
-        <h2>Wedding Celebrations</h2>
+        <h2>{weddingDetails.website.eventsHeading}</h2>
 
         <div className="events-container">
+          {weddingDetails.events.map((event) => (
+            <div className="event-card" key={event.id}>
+              <div className="event-icon">{event.icon}</div>
 
-          <div className="event-card">
-            <div className="event-icon">🌼</div>
-            <h3>Haldi Ceremony</h3>
-            <p className="event-date">24 February 2027</p>
-            <p className="event-day">Wednesday</p>
-            <p>11:00 AM</p>
-            <p>Home Sweet Home, Digras</p>
-          </div>
+              <h3>{event.name}</h3>
 
-          <div className="event-card">
-            <div className="event-icon">🌿</div>
-            <h3>Mehendi Ceremony</h3>
-            <p className="event-date">26 February 2027</p>
-            <p className="event-day">Friday</p>
-            <p>7:00 PM</p>
-            <p>Home Sweet Home, Digras</p>
-          </div>
+              <p className="event-date">
+                {new Date(`${event.date}T00:00:00`).toLocaleDateString('en-GB', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric'
+                })}
+              </p>
 
-          <div className="event-card">
-            <div className="event-icon">💍</div>
-            <h3>Wedding Ceremony</h3>
-            <p className="event-date">28 February 2027</p>
-            <p className="event-day">Sunday</p>
-            <p>11:00 AM</p>
-            <p>Ganraj Function Hall, Bhokar</p>
+              <p className="event-day">
+                {new Date(`${event.date}T00:00:00`).toLocaleDateString('en-GB', {
+                  weekday: 'long'
+                })}
+              </p>
+              <p>
+                {event.venueId
+                  ? (() => {
+                    const venue = weddingDetails.venues.find(
+                      (venue) => venue.id === event.venueId
+                    );
+                    return venue
+                      ? `${venue.name}, ${venue.location.split(',')[0]}`
+                      : '';
+                  })()
+                  : event.venue}
+              </p>
 
-            <div className="scroll-hint">
-              <span>Get Directions</span>
-              <span className="down-arrow">↓</span>
-              <small>Scroll down to find venue locations</small>
+              {(event.type === 'wedding' || event.type === 'reception') && (
+                <div className="scroll-hint">
+                  <span>{weddingDetails.website.directionsLabel}</span>
+                  <span className="down-arrow">↓</span>
+                  <small>{weddingDetails.website.directionsHint}</small>
+                </div>
+              )}
             </div>
-          </div>
-
-          <div className="event-card">
-            <div className="event-icon">✨</div>
-            <h3>Reception</h3>
-            <p className="event-date">2 March 2027</p>
-            <p className="event-day">Tuesday</p>
-            <p>8:00 PM</p>
-            <p>Aayushaman Hall, Digras</p>
-
-            <div className="scroll-hint">
-              <span>Get Directions</span>
-              <span className="down-arrow">↓</span>
-              <small>Scroll down to find venue locations</small>
-            </div>
-          </div>
-
+          ))}
         </div>
       </section>
 
 
 
 
-      <WeddingCountdown />
+      <WeddingCountdown
+        weddingDate={weddingDetails.weddingDate}
+        weddingTime={weddingDetails.weddingTime}
+      />
 
       {/* Venue */}
 
       <div className="section-divider">✦　❖　✦</div>
       <section className="venue">
         <div className="venue-heading">
-          <p className="welcome-text">Celebrate With Us</p>
-          <h2>Our Wedding Locations</h2>
-          <p>We look forward to celebrating these special moments with you.</p>
+          <p className="welcome-text">
+            {weddingDetails.website.venueWelcome}
+          </p>
+
+          <h2>{weddingDetails.website.venueHeading}</h2>
+
+          <p>{weddingDetails.website.venueDescription}</p>
         </div>
 
         <div className="venue-container">
 
-          <div className="venue-card">
-            <div className="venue-icon">💍</div>
-            <p className="venue-label">THE WEDDING</p>
-            <h3>Ganraj Function Hall</h3>
-            <p className="venue-location">Bhokar, Maharashtra</p>
+          {weddingDetails.venues
+            .filter((venue) => venue.id === 1 || venue.id === 2)
+            .map((venue) => (
+              <div className="venue-card" key={venue.id}>
+                <div className="venue-icon">{venue.icon}</div>
 
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Ganraj+Function+Hall+Bhokar"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="map-button"
-            >
-              View Wedding Location
-            </a>
-          </div>
+                <p className="venue-label">{venue.title}</p>
 
-          <div className="venue-card">
-            <div className="venue-icon">✨</div>
-            <p className="venue-label">THE RECEPTION</p>
-            <h3>Ayushaman Hall</h3>
-            <p className="venue-location">Digras, Maharashtra</p>
+                <h3>{venue.name}</h3>
 
-            <a
-              href="https://maps.app.goo.gl/c2qkWrucGmoa5hwaA"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="map-button"
-            >
-              View Reception Location
-            </a>
-          </div>
+                <p className="venue-location">{venue.location}</p>
+
+                <a
+                  href={venue.mapLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="map-button"
+                >
+                  {venue.buttonLabel}
+                </a>
+              </div>
+            ))}
 
         </div>
       </section>
@@ -232,7 +266,7 @@ function App() {
 
       {/* Footer */}
       <footer>
-        Made with love by InviteFlow
+        {weddingDetails.website.footerText}
       </footer>
 
     </div>
