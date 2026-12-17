@@ -1,0 +1,623 @@
+
+.ivory-page {
+  background: #f8f4eb;
+  color: #625443;
+  font-family: Georgia, serif;
+  overflow: hidden;
+}
+
+/* Header */
+.ivory-header {
+  text-align: center;
+  padding: 30px 20px;
+  background: #eee5d6;
+  border-bottom: 1px solid #d8c5a1;
+}
+
+.ivory-header-ornament {
+  font-size: 30px;
+  color: #b3935e;
+}
+
+.ivory-header > p,
+.ivory-footer > p {
+  color: #a4875b;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.ivory-header h2 {
+  color: #79664d;
+  font-size: 24px;
+  font-weight: normal;
+  letter-spacing: 3px;
+}
+
+.ivory-header h2 span,
+.ivory-footer h2 span {
+  color: #b3935e;
+  font-style: italic;
+}
+
+/* Editorial Hero */
+.ivory-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 55px;
+  padding: 85px 10% 45px;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 10% 10%, #eee5d6 0%, transparent 45%),
+    #f8f4eb;
+}
+
+.ivory-hero-copy {
+  text-align: left;
+}
+
+.ivory-eyebrow {
+  color: #a4875b;
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+.ivory-hero-copy h1 {
+  color: #79664d;
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: 1.05;
+  font-weight: normal;
+  margin: 28px 0;
+}
+
+.ivory-hero-copy h1 em {
+  display: block;
+  color: #b3935e;
+  font-weight: normal;
+}
+
+.ivory-gold-line {
+  width: 90px;
+  height: 1px;
+  background: #b3935e;
+  margin: 28px 0;
+}
+
+.ivory-hero-message {
+  max-width: 430px;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #817260;
+}
+
+.ivory-hero-names {
+  display: flex;
+  flex-direction: column;
+  margin: 30px 0;
+  color: #79664d;
+  font-size: 31px;
+  letter-spacing: 1px;
+}
+
+.ivory-ampersand {
+  color: #b3935e;
+  font-style: italic;
+  font-size: 23px;
+  margin: 4px 0;
+}
+
+.ivory-hero-date {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 17px;
+  border-left: 2px solid #c3a574;
+  color: #9a805a;
+}
+
+.ivory-hero-date span {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.ivory-hero-date strong {
+  font-size: 21px;
+  font-weight: normal;
+  color: #79664d;
+}
+
+.ivory-hero-location {
+  font-size: 13px;
+  margin-top: 22px;
+  color: #817260;
+}
+
+.ivory-hero-visual {
+  position: relative;
+  padding: 20px 20px 65px;
+}
+
+.ivory-photo-frame {
+  padding: 12px;
+  border: 1px solid #c3a574;
+  background: #fffdf8;
+  box-shadow: 15px 15px 0 #e9dfce;
+}
+
+.ivory-photo-frame img {
+  display: block;
+  width: 100%;
+  height: 540px;
+  object-fit: cover;
+}
+
+.ivory-photo-caption {
+  position: absolute;
+  bottom: 30px;
+  right: 5px;
+  color: #a4875b;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.ivory-photo-number {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: #b3935e;
+  font-size: 35px;
+  font-style: italic;
+}
+
+.ivory-hero-bottom {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #dfd1b8;
+  padding-top: 20px;
+  color: #a4875b;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+/* Quote section */
+.ivory-quote-section {
+  text-align: center;
+  padding: 85px 20px;
+  background: #eee5d6;
+}
+
+.ivory-quote-symbol {
+  display: block;
+  color: #b3935e;
+  font-size: 65px;
+  line-height: 0.8;
+}
+
+.ivory-quote-section p {
+  max-width: 720px;
+  margin: 20px auto;
+  color: #79664d;
+  font-size: clamp(23px, 3.5vw, 37px);
+  line-height: 1.6;
+}
+
+.ivory-quote-section p em {
+  color: #ad8c58;
+  font-weight: normal;
+}
+
+.ivory-quote-decoration {
+  color: #b3935e;
+  font-size: 22px;
+}
+
+/* Section headings */
+.ivory-section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.ivory-section-heading h2 {
+  color: #79664d;
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: normal;
+  margin: 15px 0;
+}
+
+.ivory-section-heading > p:last-child {
+  color: #887966;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Events */
+.ivory-events {
+  padding: 95px 10%;
+}
+
+.ivory-event-list {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.ivory-event-row {
+  display: grid;
+  grid-template-columns: 55px 55px 1fr 200px;
+  align-items: center;
+  gap: 22px;
+  padding: 30px 18px;
+  border-top: 1px solid #ddceb4;
+  transition: background 0.3s ease;
+}
+
+.ivory-event-row:last-child {
+  border-bottom: 1px solid #ddceb4;
+}
+
+.ivory-event-row:hover {
+  background: #f0e9dc;
+}
+
+.ivory-event-number {
+  color: #b3935e;
+  font-size: 23px;
+  font-style: italic;
+}
+
+.ivory-event-icon {
+  font-size: 30px;
+}
+
+.ivory-event-label {
+  color: #ad8c58;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.ivory-event-details h3 {
+  color: #79664d;
+  font-size: 21px;
+  font-weight: normal;
+  margin: 8px 0;
+}
+
+.ivory-event-details p {
+  color: #887966;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ivory-event-date {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: right;
+  color: #887966;
+  font-size: 12px;
+}
+
+.ivory-event-date strong {
+  color: #79664d;
+  font-size: 14px;
+}
+
+/* Countdown */
+.ivory-countdown {
+  text-align: center;
+  padding: 90px 20px;
+  background: #e9dfce;
+}
+
+.ivory-countdown h2 {
+  color: #79664d;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: normal;
+  margin: 15px 0 40px;
+}
+
+.ivory-countdown-row {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  max-width: 700px;
+  margin: auto;
+}
+
+.ivory-countdown-item {
+  flex: 1;
+  padding: 15px 10px;
+  border-right: 1px solid #cbb58e;
+}
+
+.ivory-countdown-item:last-child {
+  border-right: none;
+}
+
+.ivory-countdown-item span {
+  display: block;
+  color: #79664d;
+  font-size: clamp(32px, 5vw, 48px);
+}
+
+.ivory-countdown-item small {
+  display: block;
+  color: #a4875b;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+/* Venues */
+.ivory-venues {
+  padding: 95px 10%;
+}
+
+.ivory-venue-list {
+  max-width: 950px;
+  margin: auto;
+}
+
+.ivory-venue-card {
+  display: grid;
+  grid-template-columns: 75px 1fr 60px;
+  align-items: center;
+  gap: 25px;
+  padding: 35px;
+  margin-bottom: 20px;
+  background: #f1e9dc;
+  border: 1px solid #dfceb0;
+}
+
+.ivory-venue-number {
+  color: #b3935e;
+  font-size: 32px;
+  font-style: italic;
+}
+
+.ivory-venue-content > span {
+  color: #a4875b;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.ivory-venue-content h3 {
+  color: #79664d;
+  font-size: 25px;
+  font-weight: normal;
+  margin: 10px 0;
+}
+
+.ivory-venue-content p {
+  color: #887966;
+  font-size: 13px;
+}
+
+.ivory-venue-content a {
+  display: inline-block;
+  margin-top: 14px;
+  padding-bottom: 5px;
+  color: #94764b;
+  text-decoration: none;
+  border-bottom: 1px solid #b3935e;
+  font-size: 12px;
+}
+
+.ivory-venue-content a span {
+  margin-left: 8px;
+}
+
+.ivory-venue-icon {
+  font-size: 34px;
+}
+
+/* Footer */
+.ivory-footer {
+  text-align: center;
+  padding: 65px 20px;
+  background: #e9dfce;
+  border-top: 1px solid #d4c09d;
+}
+
+.ivory-footer-ornament {
+  color: #b3935e;
+  font-size: 35px;
+}
+
+.ivory-footer h2 {
+  color: #79664d;
+  font-size: 35px;
+  font-weight: normal;
+  letter-spacing: 2px;
+  margin: 18px 0;
+}
+
+.ivory-footer-date {
+  color: #a4875b;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 750px) {
+  .ivory-hero {
+    grid-template-columns: 1fr;
+    padding: 60px 7% 35px;
+    gap: 30px;
+  }
+
+  .ivory-hero-copy {
+    text-align: center;
+  }
+
+  .ivory-hero-copy h1 {
+    font-size: 53px;
+  }
+
+  .ivory-gold-line {
+    margin: 25px auto;
+  }
+
+  .ivory-hero-message {
+    margin: auto;
+  }
+
+  .ivory-hero-names {
+    align-items: center;
+  }
+
+  .ivory-hero-date {
+    align-items: center;
+    border-left: none;
+    border-top: 1px solid #c3a574;
+    padding: 18px 0 0;
+  }
+
+  .ivory-hero-visual {
+    max-width: 480px;
+    width: 100%;
+    margin: auto;
+    box-sizing: border-box;
+  }
+
+  .ivory-photo-frame img {
+    height: 430px;
+  }
+
+  .ivory-hero-bottom {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .ivory-events,
+  .ivory-venues {
+    padding: 65px 6%;
+  }
+
+  .ivory-event-row {
+    grid-template-columns: 30px 35px 1fr;
+    gap: 12px;
+    padding: 24px 5px;
+  }
+
+  .ivory-event-date {
+    grid-column: 3;
+    text-align: left;
+    padding-top: 5px;
+  }
+
+  .ivory-venue-card {
+    grid-template-columns: 40px 1fr 35px;
+    gap: 12px;
+    padding: 22px 12px;
+  }
+
+  .ivory-venue-content h3 {
+    font-size: 20px;
+  }
+
+  .ivory-countdown {
+    padding: 65px 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .ivory-header h2 {
+    font-size: 19px;
+  }
+
+  .ivory-hero-copy h1 {
+    font-size: 45px;
+  }
+
+  .ivory-photo-frame img {
+    height: 340px;
+  }
+
+  .ivory-countdown-item {
+    padding: 12px 4px;
+  }
+
+  .ivory-countdown-item small {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .ivory-venue-icon {
+    font-size: 25px;
+  }
+}
+
+
+/* Ivory Elegance - Mobile refinements */
+@media (max-width: 600px) {
+  .ivory-hero {
+    padding-top: 38px;
+    padding-bottom: 25px;
+    gap: 20px;
+  }
+
+  .ivory-hero-copy h1 {
+    margin: 18px 0;
+    line-height: 1.12;
+  }
+
+  .ivory-hero-names {
+    margin: 18px 0;
+  }
+
+  .ivory-hero-visual {
+    padding: 10px 12px 40px;
+  }
+
+  .ivory-photo-caption {
+    bottom: 15px;
+  }
+
+  .ivory-event-row {
+    padding: 18px 8px;
+    row-gap: 8px;
+  }
+
+  .ivory-event-details h3 {
+    font-size: 18px;
+  }
+
+  .ivory-event-details p {
+    font-size: 12px;
+  }
+
+  .ivory-event-date {
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .ivory-countdown-row {
+    gap: 0;
+  }
+
+  .ivory-countdown-item {
+    padding: 12px 3px;
+  }
+
+  .ivory-countdown-item span {
+    font-size: 29px;
+  }
+
+  .ivory-countdown-item small {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .ivory-venue-card {
+    margin-bottom: 14px;
+  }
+
+  .ivory-footer {
+    padding: 45px 15px;
+  }
+}

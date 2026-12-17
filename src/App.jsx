@@ -1,6 +1,7 @@
 import './App.css';
 import { useState, useEffect } from 'react';
 import { weddingDetails } from './weddingData';
+import IvoryElegance from './templates/IvoryElegance/IvoryElegance';
 
 function convertTo24Hour(time) {
   const parts = time.split(' ');
@@ -99,7 +100,9 @@ function WeddingCountdown({ weddingDate, weddingTime }) {
 
 
 function App() {
-  return (
+  return <IvoryElegance weddingDetails={weddingDetails} />;
+
+  // Original Royal Emerald design retained below
     <div className="wedding-page">
 
       {/* Navigation */}
@@ -270,7 +273,7 @@ function App() {
       </footer>
 
     </div>
-  );
+  
 }
 
 export default App;
