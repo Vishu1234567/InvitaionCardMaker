@@ -1,0 +1,517 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+.luxury-page {
+  --gold: #d6b779;
+  --gold-light: #ead9ad;
+  --black: #11100e;
+  --charcoal: #1b1916;
+  --ivory: #f5efe3;
+  background: var(--black);
+  color: var(--ivory);
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden;
+}
+
+.luxury-page * {
+  box-sizing: border-box;
+}
+
+/* NAVIGATION */
+
+.luxury-nav {
+  min-height: 75px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 55px;
+  padding: 20px;
+  background: #11100e;
+  border-bottom: 1px solid rgba(214, 183, 121, 0.25);
+}
+
+.luxury-brand {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  letter-spacing: 4px;
+  margin-right: auto;
+}
+
+.luxury-nav a {
+  color: var(--ivory);
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* HERO */
+
+.luxury-hero {
+  min-height: 760px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+  background:
+    linear-gradient(rgba(12, 11, 9, 0.55), rgba(12, 11, 9, 0.85)),
+    url('/src/assets/wedding-couple.png') center 35% / cover no-repeat;
+}
+
+.luxury-hero::before {
+  content: "";
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(214, 183, 121, 0.65);
+  pointer-events: none;
+}
+
+.luxury-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+}
+
+.luxury-eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 5px;
+  font-weight: 500;
+}
+
+.luxury-gold-line {
+  width: 75px;
+  height: 1px;
+  background: var(--gold);
+  margin: 28px auto;
+}
+
+.luxury-hero h1 {
+  color: var(--ivory);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(55px, 9vw, 105px);
+  font-weight: 300;
+  line-height: 0.95;
+  margin: 35px 0;
+}
+
+.luxury-hero h1 span {
+  display: block;
+  color: var(--gold);
+  font-style: italic;
+  font-size: 0.65em;
+  margin: 15px;
+}
+
+.luxury-hero-subtitle,
+.luxury-hero-date {
+  color: var(--ivory);
+  font-size: 11px;
+  letter-spacing: 4px;
+  line-height: 1.8;
+}
+
+.luxury-outline-button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 15px 30px;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: 0.3s;
+}
+
+.luxury-outline-button:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* INVITATION */
+
+.luxury-invitation {
+  padding: 100px 20px;
+  text-align: center;
+  background: var(--ivory);
+  color: var(--black);
+}
+
+.luxury-invitation h2,
+.luxury-section-heading h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.luxury-invitation p:last-child {
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.9;
+  font-size: 15px;
+  color: #655d50;
+}
+
+/* EVENTS */
+
+.luxury-events {
+  padding: 100px 25px;
+  background: var(--charcoal);
+}
+
+.luxury-section-heading {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.luxury-event-grid {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.luxury-event-card {
+  position: relative;
+  background: #211f1b;
+  border: 1px solid rgba(214, 183, 121, 0.5);
+  padding: 45px 18px;
+  text-align: center;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.luxury-event-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--gold-light);
+}
+
+.luxury-event-number {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  color: rgba(214, 183, 121, 0.5);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+}
+
+.luxury-event-icon {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.luxury-event-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold-light);
+  font-size: 26px;
+  font-weight: 400;
+  min-height: 60px;
+}
+
+.luxury-card-line {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin: 20px auto;
+}
+
+.luxury-event-card > p:not(.luxury-eyebrow) {
+  color: #d1c9bb;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.luxury-event-location {
+  margin-top: 15px;
+}
+
+/* COUNTDOWN */
+
+.luxury-countdown {
+  padding: 100px 20px;
+  text-align: center;
+  background: #11100e;
+  border-top: 1px solid rgba(214, 183, 121, 0.3);
+  border-bottom: 1px solid rgba(214, 183, 121, 0.3);
+}
+
+.luxury-countdown h2 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--ivory);
+  font-size: clamp(36px, 5vw, 55px);
+  font-weight: 400;
+  margin: 20px 0 50px;
+}
+
+.luxury-countdown-grid {
+  max-width: 750px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.luxury-countdown-box {
+  border: 1px solid var(--gold);
+  padding: 25px 12px;
+}
+
+.luxury-countdown-box span {
+  display: block;
+  color: var(--gold-light);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+}
+
+.luxury-countdown-box small {
+  display: block;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 10px;
+  margin-top: 8px;
+}
+
+/* VENUES */
+
+
+/* VENUES */
+
+.luxury-venues {
+  padding: 100px 20px;
+  background: var(--charcoal);
+  color: var(--ivory);
+}
+
+.luxury-venue-grid {
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.luxury-venue-card {
+  padding: 60px 30px;
+  text-align: center;
+  background: linear-gradient(145deg, #211f1b, #151310);
+  border: 1px solid rgba(214, 183, 121, 0.65);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.luxury-venue-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 35px rgba(214, 183, 121, 0.12);
+  border-color: var(--gold-light);
+}
+
+.luxury-venue-card > span {
+  color: var(--gold);
+  font-size: 32px;
+}
+
+.luxury-venue-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold-light);
+  font-size: 34px;
+  font-weight: 400;
+  margin: 22px 0;
+}
+
+.luxury-venue-card p {
+  color: #d1c9bb;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.luxury-venue-card a {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 14px 28px;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: 0.3s ease;
+}
+
+.luxury-venue-card a:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+
+/* FOOTER */
+
+.luxury-footer {
+  padding: 65px 20px;
+  text-align: center;
+  background: #11100e;
+}
+
+.luxury-footer > p,
+.luxury-footer small {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.luxury-footer h2 {
+  color: var(--ivory);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.luxury-footer > span {
+  color: var(--gold);
+  font-size: 24px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 800px) {
+  .luxury-event-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .luxury-nav {
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .luxury-brand {
+    width: 100%;
+    text-align: center;
+    margin: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .luxury-hero {
+    min-height: 680px;
+    background-position: center;
+  }
+
+  .luxury-hero::before {
+    inset: 12px;
+  }
+
+  .luxury-hero h1 {
+    font-size: 58px;
+  }
+
+  .luxury-hero-subtitle,
+  .luxury-hero-date {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .luxury-nav {
+    gap: 16px;
+  }
+
+  .luxury-nav a {
+    font-size: 9px;
+  }
+
+  .luxury-event-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+
+  .luxury-event-card {
+    padding: 38px 20px;
+  }
+
+  .luxury-event-card h3 {
+    min-height: 0;
+  }
+
+  .luxury-countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .luxury-countdown-box span {
+    font-size: 38px;
+  }
+
+  .luxury-venue-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .luxury-invitation,
+  .luxury-events,
+  .luxury-countdown,
+  .luxury-venues {
+    padding: 70px 16px;
+  }
+}
+
+
+/* VENUE CARD HOVER GLOW */
+
+.luxury-page .luxury-venue-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.luxury-page .luxury-venue-card:hover {
+  transform: translateY(-6px);
+  border-color: #ead9ad !important;
+  box-shadow:
+    0 0 12px rgba(214, 183, 121, 0.18),
+    0 0 28px rgba(214, 183, 121, 0.12),
+    0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* VENUE HEADING SPACING */
+
+.luxury-page .luxury-venues .luxury-section-heading {
+  margin-bottom: 85px;
+}
+
+.luxury-page .luxury-venues .luxury-section-heading h2 {
+  margin-top: 28px;
+  margin-bottom: 30px;
+}
+
+.luxury-page .luxury-venues .luxury-section-heading .luxury-gold-line {
+  margin: 32px auto;
+}
+
+
+/* MOBILE POLISH */
+@media (max-width: 600px) {
+  .luxury-venues {
+    padding: 65px 16px;
+  }
+
+  .luxury-venue-card {
+    padding: 38px 18px;
+  }
+
+  .luxury-venue-card h3 {
+    font-size: 27px;
+    line-height: 1.25;
+  }
+
+  .luxury-venue-card a {
+    padding: 12px 22px;
+    margin-top: 18px;
+  }
+
+  .luxury-section-heading h2 {
+    font-size: 38px;
+  }
+
+  .luxury-countdown h2 {
+    font-size: 38px;
+  }
+}

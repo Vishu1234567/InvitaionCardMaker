@@ -2,6 +2,9 @@ import './App.css';
 import { useState, useEffect } from 'react';
 import { weddingDetails } from './weddingData';
 import RoyalMaroon from './templates/RoyalMaroon/RoyalMaroon';
+import IvoryElegance from './templates/IvoryElegance/IvoryElegance';
+import FloralRomance from './templates/FloralRomance/FloralRomance';
+import ModernLuxury from './templates/ModernLuxury/ModernLuxury';
 
 function convertTo24Hour(time) {
   const parts = time.split(' ');
@@ -98,182 +101,251 @@ function WeddingCountdown({ weddingDate, weddingTime }) {
 
 
 
-
 function App() {
-  return <RoyalMaroon weddingDetails={weddingDetails} />;
+  const [selectedTemplate, setSelectedTemplate] = useState('royalMaroon');
+  const templateSelector = (
+    <div style={{
+      padding: '18px',
+      background: '#f8f3e9',
+      textAlign: 'center',
+      borderBottom: '1px solid #d6c19a'
+    }}>
+      <label style={{ marginRight: '12px', fontWeight: '600' }}>
+        Choose Wedding Template:
+      </label>
+
+      <select
+        value={selectedTemplate}
+        onChange={(e) => setSelectedTemplate(e.target.value)}
+        style={{
+          padding: '10px 14px',
+          borderRadius: '6px',
+          border: '1px solid #b99a62',
+          cursor: 'pointer'
+        }}
+      >
+        <option value="emerald">Royal Emerald</option>
+        <option value="ivory">Ivory Elegance</option>
+        <option value="royalMaroon">Royal Maroon</option>
+        <option value="floral">Floral Romance</option>
+        <option value="modernLuxury">Modern Luxury</option>
+      </select>
+    </div>
+  );
+
+  if (selectedTemplate === 'royalMaroon') {
+    return (
+      <>
+        {templateSelector}
+        <RoyalMaroon weddingDetails={weddingDetails} />
+      </>
+    );
+  }
+
+  if (selectedTemplate === 'ivory') {
+    return (
+      <>
+        {templateSelector}
+        <IvoryElegance weddingDetails={weddingDetails} />
+      </>
+    );
+  }
+
+  if (selectedTemplate === 'floral') {
+  return (
+    <>
+      {templateSelector}
+      <FloralRomance weddingDetails={weddingDetails} />
+    </>
+  );
+}
+
+if (selectedTemplate === 'modernLuxury') {
+  return (
+    <>
+      {templateSelector}
+      <ModernLuxury weddingDetails={weddingDetails} />
+    </>
+  );
+}
 
   // Original Royal Emerald design retained below
-    <div className="wedding-page">
 
-      {/* Navigation */}
-      <nav className="navbar">
-        <h2>{weddingDetails.groom} & {weddingDetails.bride}</h2>
-        <span>{weddingDetails.website.navbarSubtitle}</span>
-      </nav>
+  return (
+    <>
+      {templateSelector}
+      <div className="wedding-page">
 
-      {/* Main Invitation */}
-      <section className="hero">
-        <div className="hero-image">
-          <img
-            src={weddingDetails.image}
-            alt={`${weddingDetails.groom} and ${weddingDetails.bride}`}
-          />
-        </div>
+        {/* Navigation */}
+        <nav className="navbar">
+          <h2>{weddingDetails.groom} & {weddingDetails.bride}</h2>
+          <span>{weddingDetails.website.navbarSubtitle}</span>
+        </nav>
 
-        <div className="hero-content">
-          <p className="hero-label">
-            {weddingDetails.website.heroLabel}
-          </p>
+        {/* Main Invitation */}
+        <section className="hero">
+          <div className="hero-image">
+            <img
+              src={weddingDetails.image}
+              alt={`${weddingDetails.groom} and ${weddingDetails.bride}`}
+            />
+          </div>
 
-          <p className="welcome-text">
-            {weddingDetails.website.welcomeText}
-          </p>
+          <div className="hero-content">
+            <p className="hero-label">
+              {weddingDetails.website.heroLabel}
+            </p>
 
-          <h1>
-            {weddingDetails.groom} <span>&</span> {weddingDetails.bride}
-          </h1>
+            <p className="welcome-text">
+              {weddingDetails.website.welcomeText}
+            </p>
 
-          <p className="invitation-text">
-            {weddingDetails.invitationMessage}
-          </p>
+            <h1>
+              {weddingDetails.groom} <span>&</span> {weddingDetails.bride}
+            </h1>
 
-          <p className="hero-date">
-            {new Date(`${weddingDetails.weddingDate}T00:00:00`).toLocaleDateString('en-GB', {
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric'
-            })}
-          </p>
+            <p className="invitation-text">
+              {weddingDetails.invitationMessage}
+            </p>
 
-          <p className="hero-day">
-            {new Date(`${weddingDetails.weddingDate}T00:00:00`).toLocaleDateString('en-GB', {
-              weekday: 'long'
-            })}
-          </p>
+            <p className="hero-date">
+              {new Date(`${weddingDetails.weddingDate}T00:00:00`).toLocaleDateString('en-GB', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+              })}
+            </p>
 
-          <p className="venue-name">
-            {weddingDetails.events.find(
-              (event) => event.type === 'wedding'
-            )?.venue}
-          </p>
+            <p className="hero-day">
+              {new Date(`${weddingDetails.weddingDate}T00:00:00`).toLocaleDateString('en-GB', {
+                weekday: 'long'
+              })}
+            </p>
 
-          <button className="invite-button">
-            {weddingDetails.website.saveDateButton}
-          </button>
-        </div>
-      </section>
+            <p className="venue-name">
+              {weddingDetails.events.find(
+                (event) => event.type === 'wedding'
+              )?.venue}
+            </p>
 
-      {/* Event Schedule */}
-      <div className="section-divider">✦　❖　✦</div>
+            <button className="invite-button">
+              {weddingDetails.website.saveDateButton}
+            </button>
+          </div>
+        </section>
 
-
-      <section className="events">
-        <h2>{weddingDetails.website.eventsHeading}</h2>
-
-        <div className="events-container">
-          {weddingDetails.events.map((event) => (
-            <div className="event-card" key={event.id}>
-              <div className="event-icon">{event.icon}</div>
-
-              <h3>{event.name}</h3>
-
-              <p className="event-date">
-                {new Date(`${event.date}T00:00:00`).toLocaleDateString('en-GB', {
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric'
-                })}
-              </p>
-
-              <p className="event-day">
-                {new Date(`${event.date}T00:00:00`).toLocaleDateString('en-GB', {
-                  weekday: 'long'
-                })}
-              </p>
-              <p>
-                {event.venueId
-                  ? (() => {
-                    const venue = weddingDetails.venues.find(
-                      (venue) => venue.id === event.venueId
-                    );
-                    return venue
-                      ? `${venue.name}, ${venue.location.split(',')[0]}`
-                      : '';
-                  })()
-                  : event.venue}
-              </p>
-
-              {(event.type === 'wedding' || event.type === 'reception') && (
-                <div className="scroll-hint">
-                  <span>{weddingDetails.website.directionsLabel}</span>
-                  <span className="down-arrow">↓</span>
-                  <small>{weddingDetails.website.directionsHint}</small>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
+        {/* Event Schedule */}
+        <div className="section-divider">✦　❖　✦</div>
 
 
+        <section className="events">
+          <h2>{weddingDetails.website.eventsHeading}</h2>
 
+          <div className="events-container">
+            {weddingDetails.events.map((event) => (
+              <div className="event-card" key={event.id}>
+                <div className="event-icon">{event.icon}</div>
 
-      <WeddingCountdown
-        weddingDate={weddingDetails.weddingDate}
-        weddingTime={weddingDetails.weddingTime}
-      />
+                <h3>{event.name}</h3>
 
-      {/* Venue */}
+                <p className="event-date">
+                  {new Date(`${event.date}T00:00:00`).toLocaleDateString('en-GB', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                  })}
+                </p>
 
-      <div className="section-divider">✦　❖　✦</div>
-      <section className="venue">
-        <div className="venue-heading">
-          <p className="welcome-text">
-            {weddingDetails.website.venueWelcome}
-          </p>
+                <p className="event-day">
+                  {new Date(`${event.date}T00:00:00`).toLocaleDateString('en-GB', {
+                    weekday: 'long'
+                  })}
+                </p>
+                <p>
+                  {event.venueId
+                    ? (() => {
+                      const venue = weddingDetails.venues.find(
+                        (venue) => venue.id === event.venueId
+                      );
+                      return venue
+                        ? `${venue.name}, ${venue.location.split(',')[0]}`
+                        : '';
+                    })()
+                    : event.venue}
+                </p>
 
-          <h2>{weddingDetails.website.venueHeading}</h2>
-
-          <p>{weddingDetails.website.venueDescription}</p>
-        </div>
-
-        <div className="venue-container">
-
-          {weddingDetails.venues
-            .filter((venue) => venue.id === 1 || venue.id === 2)
-            .map((venue) => (
-              <div className="venue-card" key={venue.id}>
-                <div className="venue-icon">{venue.icon}</div>
-
-                <p className="venue-label">{venue.title}</p>
-
-                <h3>{venue.name}</h3>
-
-                <p className="venue-location">{venue.location}</p>
-
-                <a
-                  href={venue.mapLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="map-button"
-                >
-                  {venue.buttonLabel}
-                </a>
+                {(event.type === 'wedding' || event.type === 'reception') && (
+                  <div className="scroll-hint">
+                    <span>{weddingDetails.website.directionsLabel}</span>
+                    <span className="down-arrow">↓</span>
+                    <small>{weddingDetails.website.directionsHint}</small>
+                  </div>
+                )}
               </div>
             ))}
-
-        </div>
-      </section>
-
+          </div>
+        </section>
 
 
-      {/* Footer */}
-      <footer>
-        {weddingDetails.website.footerText}
-      </footer>
 
-    </div>
-  
+
+        <WeddingCountdown
+          weddingDate={weddingDetails.weddingDate}
+          weddingTime={weddingDetails.weddingTime}
+        />
+
+        {/* Venue */}
+
+        <div className="section-divider">✦　❖　✦</div>
+        <section className="venue">
+          <div className="venue-heading">
+            <p className="welcome-text">
+              {weddingDetails.website.venueWelcome}
+            </p>
+
+            <h2>{weddingDetails.website.venueHeading}</h2>
+
+            <p>{weddingDetails.website.venueDescription}</p>
+          </div>
+
+          <div className="venue-container">
+
+            {weddingDetails.venues
+              .filter((venue) => venue.id === 1 || venue.id === 2)
+              .map((venue) => (
+                <div className="venue-card" key={venue.id}>
+                  <div className="venue-icon">{venue.icon}</div>
+
+                  <p className="venue-label">{venue.title}</p>
+
+                  <h3>{venue.name}</h3>
+
+                  <p className="venue-location">{venue.location}</p>
+
+                  <a
+                    href={venue.mapLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="map-button"
+                  >
+                    {venue.buttonLabel}
+                  </a>
+                </div>
+              ))}
+
+          </div>
+        </section>
+
+
+
+        {/* Footer */}
+        <footer>
+          {weddingDetails.website.footerText}
+        </footer>
+
+      </div>
+    </>
+  );
 }
 
 export default App;

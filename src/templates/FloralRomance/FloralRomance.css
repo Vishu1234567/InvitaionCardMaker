@@ -1,0 +1,1238 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Sacramento&display=swap');
+
+:root {
+  --floral-pink: #d98fa0;
+  --floral-dark-pink: #a95e75;
+  --floral-blush: #f9e9e9;
+  --floral-cream: #fffaf4;
+  --floral-sage: #82927a;
+  --floral-dark-sage: #596b58;
+  --floral-text: #59464a;
+}
+
+.floral-page {
+  background: var(--floral-cream);
+  color: var(--floral-text);
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+}
+
+.floral-page a {
+  text-decoration: none;
+}
+
+/* NAVIGATION */
+
+.floral-nav {
+  min-height: 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  background: var(--floral-cream);
+  color: var(--floral-dark-sage);
+  border-bottom: 1px solid #ead9d1;
+}
+
+.floral-nav p {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  letter-spacing: 2px;
+}
+
+.floral-nav span {
+  color: var(--floral-pink);
+  font-size: 23px;
+}
+
+/* HERO */
+
+.floral-hero {
+  position: relative;
+  padding: 85px 9% 75px;
+  min-height: 690px;
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  align-items: center;
+  gap: 65px;
+  background:
+    radial-gradient(ellipse at 5% 10%, #f6d9df, transparent 42%),
+    radial-gradient(ellipse at 95% 90%, #dce5d6, transparent 40%),
+    var(--floral-cream);
+}
+
+.floral-hero::before,
+.floral-hero::after {
+  content: '❀';
+  position: absolute;
+  color: rgba(169, 94, 117, .18);
+  font-size: 125px;
+  pointer-events: none;
+}
+
+.floral-hero::before {
+  top: 20px;
+  left: 25px;
+}
+
+.floral-hero::after {
+  right: 25px;
+  bottom: 20px;
+}
+
+.floral-hero-copy {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.floral-kicker {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--floral-dark-sage);
+}
+
+.floral-flower {
+  color: var(--floral-pink);
+  font-size: 55px;
+  margin: 18px 0;
+}
+
+.floral-welcome {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--floral-dark-sage);
+  font-size: 20px;
+}
+
+.floral-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 6vw, 76px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: #694b53;
+  margin: 24px 0;
+}
+
+.floral-hero h1 span {
+  display: block;
+  color: var(--floral-pink);
+  font-family: 'Sacramento', cursive;
+  font-size: 55px;
+  margin: 0;
+}
+
+.floral-message {
+  max-width: 430px;
+  margin: 20px auto;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.7;
+  color: #786268;
+}
+
+.floral-date {
+  display: inline-block;
+  padding: 12px 24px;
+  margin: 18px 0;
+  border-top: 1px solid var(--floral-pink);
+  border-bottom: 1px solid var(--floral-pink);
+  color: var(--floral-dark-sage);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.floral-button {
+  display: table;
+  margin: 20px auto 0;
+  padding: 14px 28px;
+  background: var(--floral-dark-sage);
+  color: white;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.floral-button:hover {
+  background: var(--floral-dark-pink);
+  transform: translateY(-3px);
+}
+
+.floral-hero-image {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.floral-image-frame {
+  padding: 14px;
+  background: white;
+  border: 1px solid #e8c3c8;
+  box-shadow: 0 18px 50px rgba(108, 72, 80, .13);
+  border-radius: 180px 180px 12px 12px;
+}
+
+.floral-image-frame img {
+  width: 100%;
+  height: 490px;
+  object-fit: cover;
+  display: block;
+  border-radius: 170px 170px 5px 5px;
+}
+
+.floral-hero-image > p {
+  font-family: 'Sacramento', cursive;
+  color: var(--floral-dark-pink);
+  font-size: 28px;
+  margin: 18px 0 0;
+}
+
+.floral-bottom-decoration {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--floral-pink);
+  font-size: 27px;
+  letter-spacing: 14px;
+}
+
+/* LOVE STORY */
+
+.floral-story {
+  position: relative;
+  text-align: center;
+  padding: 95px 20px;
+  background: var(--floral-blush);
+}
+
+.floral-story-flower {
+  font-size: 45px;
+  color: var(--floral-pink);
+  margin-bottom: 18px;
+}
+
+.floral-story h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 5vw, 54px);
+  font-weight: 400;
+  color: #694b53;
+  margin: 20px 0;
+}
+
+.floral-story h2 em {
+  display: block;
+  color: var(--floral-dark-pink);
+}
+
+.floral-story > p:not(.floral-kicker) {
+  max-width: 620px;
+  margin: 20px auto;
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  line-height: 1.7;
+  color: #80686d;
+}
+
+.floral-story > span {
+  font-family: 'Sacramento', cursive;
+  font-size: 30px;
+  color: var(--floral-dark-sage);
+}
+
+/* SECTION HEADINGS */
+
+.floral-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.floral-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 5vw, 53px);
+  color: #694b53;
+  font-weight: 400;
+  margin: 15px 0;
+}
+
+.floral-heading > span {
+  color: #887176;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 18px;
+}
+
+/* EVENTS */
+
+.floral-events {
+  padding: 95px 9%;
+  background:
+    radial-gradient(ellipse at 100% 0%, #f4e0e1, transparent 38%),
+    var(--floral-cream);
+}
+
+.floral-event-grid {
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.floral-event-card {
+  position: relative;
+  min-height: 300px;
+  padding: 35px 25px;
+  text-align: center;
+  background: white;
+  border: 1px solid #e8c9cc;
+  border-radius: 150px 150px 10px 10px;
+  box-shadow: 0 12px 35px rgba(110, 76, 84, .08);
+  transition: transform .3s;
+}
+
+.floral-event-card:hover {
+  transform: translateY(-6px);
+}
+
+.floral-event-number {
+  position: absolute;
+  top: 20px;
+  left: 25px;
+  color: #b8a99c;
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+}
+
+.floral-event-icon {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.floral-event-label {
+  color: var(--floral-dark-sage);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.floral-event-card h3 {
+  color: #754e5b;
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.floral-card-divider {
+  color: var(--floral-pink);
+  margin: 15px 0;
+  font-size: 20px;
+}
+
+.floral-event-card > p:not(.floral-event-label) {
+  color: #887278;
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+.floral-event-card .floral-event-location {
+  color: var(--floral-dark-sage);
+  font-style: italic;
+}
+
+/* COUNTDOWN */
+
+.floral-countdown {
+  text-align: center;
+  padding: 90px 20px;
+  background: var(--floral-dark-sage);
+  color: white;
+}
+
+.floral-countdown-flower {
+  color: #e8c6c7;
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.floral-countdown .floral-kicker {
+  color: #e7d9c9;
+}
+
+.floral-countdown h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(35px, 5vw, 52px);
+  margin: 15px 0 40px;
+}
+
+.floral-countdown-grid {
+  display: flex;
+  justify-content: center;
+  gap: 17px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.floral-countdown-item {
+  flex: 1;
+  max-width: 145px;
+  padding: 23px 10px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  background: rgba(255, 255, 255, .08);
+  border-radius: 12px;
+}
+
+.floral-countdown-item span {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 45px;
+  color: #fff0df;
+}
+
+.floral-countdown-item small {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #e8d8cc;
+  text-transform: uppercase;
+}
+
+/* VENUES */
+
+.floral-venues {
+  padding: 95px 9%;
+  background: var(--floral-blush);
+}
+
+.floral-venue-grid {
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.floral-venue-card {
+  text-align: center;
+  padding: 45px 25px;
+  background: var(--floral-cream);
+  border: 1px solid #e3bfc4;
+  border-radius: 8px 8px 80px 8px;
+  box-shadow: 0 12px 30px rgba(110, 76, 84, .07);
+}
+
+.floral-venue-flower {
+  font-size: 40px;
+  color: var(--floral-pink);
+}
+
+.floral-venue-card > p {
+  color: var(--floral-dark-sage);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin: 15px 0;
+}
+
+.floral-venue-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: #694b53;
+  margin: 12px 0;
+}
+
+.floral-venue-card > span {
+  display: block;
+  color: #887278;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.floral-venue-card a {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid var(--floral-dark-sage);
+  border-radius: 25px;
+  color: var(--floral-dark-sage);
+  font-size: 10px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.floral-venue-card a:hover {
+  background: var(--floral-dark-sage);
+  color: white;
+}
+
+/* FOOTER */
+
+.floral-footer {
+  text-align: center;
+  padding: 75px 20px 25px;
+  background: #526451;
+  color: #fff6eb;
+}
+
+.floral-footer > div {
+  font-size: 35px;
+  color: #e8c6c7;
+  letter-spacing: 10px;
+}
+
+.floral-footer > p:first-of-type {
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 20px;
+}
+
+.floral-footer h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 5vw, 58px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.floral-footer h2 span {
+  font-family: 'Sacramento', cursive;
+  color: #efc4ce;
+}
+
+.floral-footer > p:last-of-type {
+  color: #f0dcd1;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.floral-footer small {
+  display: block;
+  border-top: 1px solid rgba(255, 255, 255, .2);
+  margin-top: 50px;
+  padding-top: 20px;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  color: #f0d4d5;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+  .floral-hero {
+    gap: 35px;
+    padding: 65px 5%;
+  }
+
+  .floral-image-frame img {
+    height: 400px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .floral-nav {
+    min-height: 58px;
+  }
+
+  .floral-nav p {
+    font-size: 16px;
+  }
+
+  .floral-hero {
+    grid-template-columns: 1fr;
+    padding: 55px 22px 45px;
+    gap: 35px;
+  }
+
+  .floral-hero-copy {
+    order: 1;
+  }
+
+  .floral-hero-image {
+    order: 2;
+    width: 85%;
+    margin: auto;
+  }
+
+  .floral-bottom-decoration {
+    order: 3;
+  }
+
+  .floral-hero h1 {
+    font-size: 52px;
+  }
+
+  .floral-image-frame img {
+    height: auto;
+    max-height: 440px;
+  }
+
+  .floral-story {
+    padding: 70px 22px;
+  }
+
+  .floral-events,
+  .floral-venues {
+    padding: 70px 20px;
+  }
+
+  .floral-event-grid,
+  .floral-venue-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .floral-event-card {
+    min-height: 280px;
+  }
+
+  .floral-countdown {
+    padding: 70px 12px;
+  }
+
+  .floral-countdown-grid {
+    gap: 7px;
+  }
+
+  .floral-countdown-item {
+    min-width: 0;
+    padding: 17px 3px;
+  }
+
+  .floral-countdown-item span {
+    font-size: 30px;
+  }
+
+  .floral-countdown-item small {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .floral-venue-card {
+    padding: 35px 18px;
+  }
+
+  .floral-footer {
+    padding-top: 60px;
+  }
+}
+
+
+/* NEW FLORAL ROMANCE CENTRED HERO */
+
+.floral-hero-new {
+  position: relative;
+  min-height: 850px;
+  padding: 75px 20px 65px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background: #fff4f1;
+}
+
+.floral-hero-decoration {
+  color: #bd8191;
+  font-size: 30px;
+  letter-spacing: 14px;
+  margin: 18px 0;
+}
+
+.floral-hero-kicker {
+  color: #71816c;
+  letter-spacing: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  margin: 15px 0;
+}
+
+.floral-hero-title {
+  color: #805c68;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 5vw, 55px);
+  font-weight: 400;
+  margin: 10px 0 35px;
+}
+
+.floral-hero-photo-frame {
+  width: min(390px, 82vw);
+  height: 430px;
+  padding: 12px;
+  border: 2px solid #d9a8ad;
+  border-radius: 48% 48% 12px 12px;
+  background: #fffaf6;
+  box-shadow: 0 12px 35px rgba(130, 85, 95, 0.13);
+}
+
+.floral-hero-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 48% 48% 8px 8px;
+}
+
+.floral-hero-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #805c68;
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 6vw, 62px);
+  line-height: 1.15;
+  margin-top: 30px;
+}
+
+.floral-hero-ampersand {
+  color: #b88791;
+  font-size: 30px;
+  font-style: italic;
+  margin: 5px 0;
+}
+
+.floral-hero-message {
+  max-width: 520px;
+  color: #77716b;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.8;
+  margin: 20px auto 10px;
+}
+
+.floral-hero-date {
+  color: #71816c;
+  letter-spacing: 4px;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+  .floral-hero-new {
+    min-height: auto;
+    padding: 55px 16px;
+  }
+
+  .floral-hero-photo-frame {
+    height: 350px;
+  }
+
+  .floral-hero-title {
+    margin-bottom: 25px;
+  }
+}
+
+
+/* FLORAL ROMANCE VERTICAL EVENT TIMELINE */
+
+.floral-events-timeline {
+  background: #fff8f5;
+  padding: 100px 20px;
+}
+
+.floral-events-timeline .floral-heading {
+  text-align: center;
+  margin-bottom: 75px;
+}
+
+.floral-timeline {
+  max-width: 950px;
+  margin: auto;
+  position: relative;
+}
+
+.floral-timeline::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #d9a5ae;
+  transform: translateX(-50%);
+}
+
+.floral-timeline-item {
+  position: relative;
+  width: 50%;
+  padding: 20px 60px 35px 0;
+}
+
+.floral-timeline-item:nth-child(even) {
+  margin-left: 50%;
+  padding: 20px 0 35px 60px;
+}
+
+.floral-timeline-marker {
+  position: absolute;
+  right: -25px;
+  top: 45px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #f4dfe0;
+  border: 2px solid #c58c99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  z-index: 2;
+}
+
+.floral-timeline-item:nth-child(even) .floral-timeline-marker {
+  right: auto;
+  left: -25px;
+}
+
+.floral-timeline-card {
+  position: relative;
+  background: #fffdf9;
+  border: 1px solid #ead3d1;
+  border-radius: 90px 90px 18px 18px;
+  padding: 42px 25px 35px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(130, 85, 95, 0.08);
+}
+
+.floral-timeline-number {
+  color: #a77c83;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.floral-timeline-flower {
+  color: #bd8191;
+  font-size: 28px;
+  margin: 12px 0;
+}
+
+.floral-timeline-label {
+  color: #829078;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.floral-timeline-card h3 {
+  color: #805c68;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 400;
+  margin: 15px 0;
+}
+
+.floral-timeline-date {
+  color: #805c68;
+  font-weight: 600;
+  margin-top: 20px;
+}
+
+.floral-timeline-time,
+.floral-timeline-location {
+  color: #817a74;
+  font-size: 14px;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+  .floral-timeline::before {
+    left: 20px;
+  }
+
+  .floral-timeline-item,
+  .floral-timeline-item:nth-child(even) {
+    width: 100%;
+    margin-left: 0;
+    padding: 15px 0 30px 55px;
+  }
+
+  .floral-timeline-marker,
+  .floral-timeline-item:nth-child(even) .floral-timeline-marker {
+    left: -1px;
+    right: auto;
+    width: 42px;
+    height: 42px;
+    font-size: 19px;
+  }
+
+  .floral-timeline-card {
+    padding: 35px 15px;
+  }
+
+  .floral-timeline-card h3 {
+    font-size: 23px;
+  }
+}
+
+
+/* FLORAL ROMANCE - DUSTY ROSE PREMIUM PALETTE */
+
+.floral-page {
+  background: #fff3ef;
+}
+
+.floral-hero-new {
+  background: #f8e8e7;
+}
+
+.floral-hero-title,
+.floral-hero-names {
+  color: #8f5265;
+}
+
+.floral-hero-photo-frame {
+  border-color: #b76e79;
+  background: #fff8f5;
+}
+
+.floral-hero-ampersand {
+  color: #b76e79;
+}
+
+.floral-hero-kicker,
+.floral-hero-date {
+  color: #71816c;
+}
+
+.floral-hero-decoration,
+.floral-hero-message {
+  color: #9c6574;
+}
+
+.floral-events-timeline {
+  background: #f8e8e7;
+}
+
+.floral-timeline::before {
+  background: #b76e79;
+}
+
+.floral-timeline-marker {
+  background: #e8c4c8;
+  border-color: #b76e79;
+}
+
+.floral-timeline-card {
+  background: #fff8f5;
+  border-color: #d9a5ae;
+}
+
+.floral-timeline-card h3 {
+  color: #8f5265;
+}
+
+.floral-timeline-number,
+.floral-timeline-flower {
+  color: #a65e72;
+}
+
+
+/* FLORAL ROMANCE - DUSTY ROSE COUNTDOWN */
+
+.floral-countdown {
+  background: linear-gradient(135deg, #b76e79, #8f5265);
+  padding: 90px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.floral-countdown-flower {
+  color: #f8dfe0;
+  font-size: 35px;
+  margin-bottom: 18px;
+}
+
+.floral-countdown .floral-kicker {
+  color: #f8dfe0;
+  letter-spacing: 4px;
+}
+
+.floral-countdown h2 {
+  color: #fff8f5;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 400;
+  margin: 18px 0 40px;
+}
+
+.floral-countdown-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.floral-countdown-item {
+  background: #fff8f5;
+  border: 1px solid #e8c4c8;
+  border-radius: 16px;
+  min-width: 135px;
+  padding: 25px 18px;
+  box-shadow: 0 8px 22px rgba(65, 35, 45, 0.15);
+}
+
+.floral-countdown-item span {
+  display: block;
+  color: #8f5265;
+  font-family: Georgia, serif;
+  font-size: 42px;
+  font-weight: 500;
+}
+
+.floral-countdown-item small {
+  display: block;
+  color: #71816c;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .floral-countdown {
+    padding: 65px 15px;
+  }
+
+  .floral-countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .floral-countdown-item {
+    min-width: 0;
+    padding: 22px 10px;
+  }
+
+  .floral-countdown-item span {
+    font-size: 34px;
+  }
+}
+
+
+/* FLORAL ROMANCE - DUSTY ROSE VENUE DESIGN */
+
+.floral-venues {
+  background: #f8e8e7;
+  padding: 100px 25px;
+}
+
+.floral-venues .floral-heading h2 {
+  color: #8f5265;
+}
+
+.floral-venues .floral-heading .floral-kicker {
+  color: #71816c;
+}
+
+.floral-venues .floral-heading span {
+  color: #806d70;
+}
+
+.floral-venue-grid {
+  max-width: 1050px;
+  margin: 55px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.floral-venue-card {
+  background: #fff8f5;
+  border: 1px solid #d9a5ae;
+  border-radius: 90px 90px 18px 18px;
+  padding: 55px 30px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(130, 85, 95, 0.10);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.floral-venue-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 35px rgba(130, 85, 95, 0.16);
+}
+
+.floral-venue-flower {
+  color: #b76e79;
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.floral-venue-card p {
+  color: #71816c;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.floral-venue-card h3 {
+  color: #8f5265;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: 400;
+  margin: 18px 0;
+}
+
+.floral-venue-card span {
+  color: #81716f;
+  font-size: 14px;
+}
+
+.floral-venue-card a {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 25px;
+  border: 1px solid #b76e79;
+  border-radius: 30px;
+  color: #8f5265;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.floral-venue-card a:hover {
+  background: #8f5265;
+  color: #fff8f5;
+}
+
+@media (max-width: 650px) {
+  .floral-venues {
+    padding: 70px 18px;
+  }
+
+  .floral-venue-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .floral-venue-card {
+    padding: 40px 20px;
+  }
+
+  .floral-venue-card h3 {
+    font-size: 25px;
+  }
+}
+
+
+/* FLORAL ROMANCE - DUSTY ROSE VENUE SECTION */
+
+.floral-venues {
+  background: #f8e8e7;
+  padding: 100px 20px;
+}
+
+.floral-venues .floral-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.floral-venues .floral-heading h2 {
+  color: #8f5265;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 400;
+}
+
+.floral-venues .floral-heading span {
+  color: #81716f;
+}
+
+.floral-venue-grid {
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.floral-venue-card {
+  background: #fff8f5;
+  border: 1px solid #d9a5ae;
+  border-radius: 90px 90px 20px 20px;
+  padding: 55px 30px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(130, 85, 95, 0.09);
+}
+
+.floral-venue-flower {
+  color: #b76e79;
+  font-size: 34px;
+  margin-bottom: 18px;
+}
+
+.floral-venue-card p {
+  color: #71816c;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.floral-venue-card h3 {
+  color: #8f5265;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 400;
+  margin: 18px 0;
+}
+
+.floral-venue-card span {
+  color: #81716f;
+  font-size: 14px;
+}
+
+.floral-venue-card a {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 25px;
+  border: 1px solid #b76e79;
+  border-radius: 30px;
+  color: #8f5265;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.floral-venue-card a:hover {
+  background: #8f5265;
+  color: #fff8f5;
+}
+
+@media (max-width: 650px) {
+  .floral-venues {
+    padding: 65px 16px;
+  }
+
+  .floral-venue-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .floral-venue-card {
+    padding: 40px 20px;
+  }
+}
+
+
+/* STRONGER DUSTY ROSE VENUE COLORS */
+
+.floral-venues {
+  background: #E8C4C8 !important;
+}
+
+.floral-venue-card {
+  background: #FFF3EF !important;
+  border: 2px solid #B76E79 !important;
+}
+
+.floral-venues .floral-heading h2,
+.floral-venue-card h3 {
+  color: #8F5265 !important;
+}
+
+.floral-venue-card a {
+  background: #8F5265;
+  color: #FFF3EF;
+  border-color: #8F5265;
+}
