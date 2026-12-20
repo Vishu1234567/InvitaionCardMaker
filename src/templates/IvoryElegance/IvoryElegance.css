@@ -621,3 +621,62 @@
     padding: 45px 15px;
   }
 }
+
+
+/* ===== IVORY HERO SURPRISE DECORATION ===== */
+
+.ivory-surprise {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  color: #a4875b;
+}
+
+.ivory-surprise-line {
+  width: 75px;
+  height: 1px;
+  background: #c3a574;
+  margin-bottom: 8px;
+}
+
+.ivory-surprise-icon {
+  font-size: 25px;
+  color: #b3935e;
+}
+
+.ivory-surprise p {
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.ivory-surprise-text {
+  font-size: 13px;
+  color: #817260;
+  font-style: italic;
+}
+
+.ivory-surprise-arrow {
+  font-size: 23px;
+  margin-top: 5px;
+  animation: ivoryArrow 1.8s ease-in-out infinite;
+}
+
+@keyframes ivoryArrow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@media (max-width: 750px) {
+  .ivory-surprise {
+    align-items: center;
+    margin-top: 22px;
+  }
+}

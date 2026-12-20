@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import './ModernLuxury.css';
+import ScratchCard from '../../components/ScratchCard';
 
 function ModernLuxury({ weddingDetails }) {
   const [timeLeft, setTimeLeft] = useState({
@@ -11,8 +12,14 @@ function ModernLuxury({ weddingDetails }) {
   });
 
   useEffect(() => {
+    const [timePart, period] = weddingDetails.weddingTime.split(' ');
+    let [hours, minutes] = timePart.split(':').map(Number);
+
+    if (period === 'PM' && hours !== 12) hours += 12;
+    if (period === 'AM' && hours === 12) hours = 0;
+
     const target = new Date(
-      `${weddingDetails.weddingDate}T11:00:00`
+      `${weddingDetails.weddingDate}T${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:00`
     ).getTime();
 
     const updateCountdown = () => {
@@ -40,7 +47,7 @@ function ModernLuxury({ weddingDetails }) {
     const timer = setInterval(updateCountdown, 1000);
 
     return () => clearInterval(timer);
-  }, [weddingDetails.weddingDate]);
+  }, [weddingDetails.weddingDate, weddingDetails.weddingTime]);
 
   const getVenue = (venueId) =>
     weddingDetails.venues.find((venue) => venue.id === venueId);
@@ -85,15 +92,17 @@ function ModernLuxury({ weddingDetails }) {
 
           <div className="luxury-gold-line"></div>
 
-          <p className="luxury-hero-date">
-            {formatDate(weddingDetails.weddingDate)}
-          </p>
-
           <a href="#luxury-events" className="luxury-outline-button">
             DISCOVER THE CELEBRATION
           </a>
         </div>
       </section>
+
+      {/* SCRATCH CARD */}
+      <ScratchCard
+        weddingDate={weddingDetails.weddingDate}
+        weddingTime={weddingDetails.weddingTime}
+      />
 
       {/* INVITATION */}
       <section className="luxury-invitation">

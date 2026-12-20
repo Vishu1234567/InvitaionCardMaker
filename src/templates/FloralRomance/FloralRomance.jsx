@@ -1,6 +1,6 @@
-
 import { useEffect, useState } from 'react';
 import './FloralRomance.css';
+import ScratchCard from '../../components/ScratchCard';
 
 function FloralRomance({ weddingDetails }) {
   const [timeLeft, setTimeLeft] = useState({
@@ -84,13 +84,16 @@ function FloralRomance({ weddingDetails }) {
           {weddingDetails.invitationMessage}
         </p>
 
-        <p className="floral-hero-date">
-          {weddingDetails.weddingDate}
-        </p>
+
 
         <div className="floral-hero-decoration">❀ ✿ ❀</div>
       </section>
 
+      {/* SCRATCH TO REVEAL WEDDING DATE */}
+      <ScratchCard
+        weddingDate={weddingDetails.weddingDate}
+        weddingTime={weddingDetails.weddingTime}
+      />
 
       {/* LOVE STORY */}
       <section className="floral-story">
@@ -102,62 +105,62 @@ function FloralRomance({ weddingDetails }) {
       </section>
 
       {/* EVENTS */}
-      
-{/* FLORAL TIMELINE EVENTS */}
-<section className="floral-events floral-events-timeline" id="floral-events">
 
-  <div className="floral-heading">
-    <p className="floral-kicker">OUR SPECIAL DAYS</p>
-    <h2>Moments to Remember</h2>
-    <span>Four beautiful celebrations, one unforgettable journey</span>
-  </div>
+      {/* FLORAL TIMELINE EVENTS */}
+      <section className="floral-events floral-events-timeline" id="floral-events">
 
-  <div className="floral-timeline">
-    {weddingDetails.events.map((event, index) => {
-      const venue = getVenue(event.venueId);
+        <div className="floral-heading">
+          <p className="floral-kicker">OUR SPECIAL DAYS</p>
+          <h2>Moments to Remember</h2>
+          <span>Four beautiful celebrations, one unforgettable journey</span>
+        </div>
 
-      return (
-        <article
-          className="floral-timeline-item"
-          key={event.id}
-        >
-          <div className="floral-timeline-marker">
-            {event.icon}
-          </div>
+        <div className="floral-timeline">
+          {weddingDetails.events.map((event, index) => {
+            const venue = getVenue(event.venueId);
 
-          <div className="floral-timeline-card">
-            <span className="floral-timeline-number">
-              DAY 0{index + 1}
-            </span>
+            return (
+              <article
+                className="floral-timeline-item"
+                key={event.id}
+              >
+                <div className="floral-timeline-marker">
+                  {event.icon}
+                </div>
 
-            <div className="floral-timeline-flower">✿</div>
+                <div className="floral-timeline-card">
+                  <span className="floral-timeline-number">
+                    DAY 0{index + 1}
+                  </span>
 
-            <p className="floral-timeline-label">
-              THE CELEBRATION
-            </p>
+                  <div className="floral-timeline-flower">✿</div>
 
-            <h3>{event.name}</h3>
+                  <p className="floral-timeline-label">
+                    THE CELEBRATION
+                  </p>
 
-            <p className="floral-timeline-date">
-              {formatDate(event.date)}
-            </p>
+                  <h3>{event.name}</h3>
 
-            <p className="floral-timeline-time">
-              {event.time}
-            </p>
+                  <p className="floral-timeline-date">
+                    {formatDate(event.date)}
+                  </p>
 
-            {venue && (
-              <p className="floral-timeline-location">
-                {venue.name}, {venue.location}
-              </p>
-            )}
-          </div>
-        </article>
-      );
-    })}
-  </div>
+                  <p className="floral-timeline-time">
+                    {event.time}
+                  </p>
 
-</section>
+                  {venue && (
+                    <p className="floral-timeline-location">
+                      {venue.name}, {venue.location}
+                    </p>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+      </section>
 
 
       {/* COUNTDOWN */}

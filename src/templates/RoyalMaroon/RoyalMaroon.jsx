@@ -1,6 +1,6 @@
-
 import { useEffect, useState } from 'react';
 import './RoyalMaroon.css';
+import ScratchCard from '../../components/ScratchCard';
 
 function RoyalMaroon({ weddingDetails }) {
   const [timeLeft, setTimeLeft] = useState({
@@ -87,11 +87,6 @@ function RoyalMaroon({ weddingDetails }) {
               as they begin their beautiful journey together.
             </p>
 
-            <div className="royal-hero-date">
-              <span>{formatDate(weddingDetails.weddingDate)}</span>
-              <span className="royal-date-dot">✦</span>
-              <span>{weddingDetails.weddingTime}</span>
-            </div>
 
             <a href="#royal-events" className="royal-gold-button">
               Explore The Celebrations
@@ -108,7 +103,13 @@ function RoyalMaroon({ weddingDetails }) {
             A journey of forever
           </span>
         </div>
-      </section>
+            </section>
+
+      {/* SCRATCH TO REVEAL WEDDING DATE */}
+      <ScratchCard
+        weddingDate={weddingDetails.weddingDate}
+        weddingTime={weddingDetails.weddingTime}
+      />
 
       {/* INVITATION MESSAGE */}
       <section className="royal-invitation">

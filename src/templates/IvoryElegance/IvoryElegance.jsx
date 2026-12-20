@@ -1,6 +1,6 @@
-
 import { useEffect, useState } from 'react';
 import './IvoryElegance.css';
+import ScratchCard from '../../components/ScratchCard';
 
 function formatDate(date) {
   return new Date(`${date}T00:00:00`).toLocaleDateString('en-GB', {
@@ -120,17 +120,16 @@ function IvoryElegance({ weddingDetails }) {
             <span>{details.bride}</span>
           </div>
 
-          <div className="ivory-hero-date">
-            <span>{getWeekday(details.weddingDate)}</span>
-            <strong>{formatDate(details.weddingDate)}</strong>
-            <span>{details.weddingTime}</span>
+          <div className="ivory-surprise">
+            <span className="ivory-surprise-line"></span>
+            <span className="ivory-surprise-icon">✧</span>
+            <p>A LITTLE SURPRISE AWAITS</p>
+            <span className="ivory-surprise-text">
+              Scratch below to discover our special day
+            </span>
+           
           </div>
 
-          {weddingVenue && (
-            <p className="ivory-hero-location">
-              {weddingVenue.name} · {weddingVenue.location}
-            </p>
-          )}
         </div>
 
         <div className="ivory-hero-visual">
@@ -152,6 +151,12 @@ function IvoryElegance({ weddingDetails }) {
           <span>THE WEDDING CELEBRATION</span>
         </div>
       </section>
+
+      {/* SCRATCH TO REVEAL WEDDING DATE */}
+      <ScratchCard
+        weddingDate={details.weddingDate}
+        weddingTime={details.weddingTime}
+      />
 
       {/* Invitation Statement */}
       <section className="ivory-quote-section">
