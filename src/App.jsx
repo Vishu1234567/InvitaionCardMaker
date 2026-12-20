@@ -5,6 +5,7 @@ import RoyalMaroon from './templates/RoyalMaroon/RoyalMaroon';
 import IvoryElegance from './templates/IvoryElegance/IvoryElegance';
 import FloralRomance from './templates/FloralRomance/FloralRomance';
 import ModernLuxury from './templates/ModernLuxury/ModernLuxury';
+import ScratchCard from './components/ScratchCard';
 
 function convertTo24Hour(time) {
   const parts = time.split(' ');
@@ -99,6 +100,35 @@ function WeddingCountdown({ weddingDate, weddingTime }) {
 }
 
 
+function FloatingHearts() {
+  const hearts = Array.from({ length: 15 }, (_, i) => ({
+    id: i,
+    left: `${(i * 37 + 8) % 95}%`,
+    size: `${16 + (i % 4) * 7}px`,
+    duration: `${9 + (i % 5) * 2}s`,
+    delay: `${-(i % 8) * 1.7}s`
+  }));
+
+  return (
+    <div className="floating-hearts">
+      {hearts.map((heart) => (
+        <span
+          key={heart.id}
+          className="floating-heart"
+          style={{
+            left: heart.left,
+            fontSize: heart.size,
+            animationDuration: heart.duration,
+            animationDelay: heart.delay
+          }}
+        >
+          ♥
+        </span>
+      ))}
+    </div>
+  );
+}
+
 
 
 function App() {
@@ -152,22 +182,22 @@ function App() {
   }
 
   if (selectedTemplate === 'floral') {
-  return (
-    <>
-      {templateSelector}
-      <FloralRomance weddingDetails={weddingDetails} />
-    </>
-  );
-}
+    return (
+      <>
+        {templateSelector}
+        <FloralRomance weddingDetails={weddingDetails} />
+      </>
+    );
+  }
 
-if (selectedTemplate === 'modernLuxury') {
-  return (
-    <>
-      {templateSelector}
-      <ModernLuxury weddingDetails={weddingDetails} />
-    </>
-  );
-}
+  if (selectedTemplate === 'modernLuxury') {
+    return (
+      <>
+        {templateSelector}
+        <ModernLuxury weddingDetails={weddingDetails} />
+      </>
+    );
+  }
 
   // Original Royal Emerald design retained below
 
@@ -208,31 +238,20 @@ if (selectedTemplate === 'modernLuxury') {
               {weddingDetails.invitationMessage}
             </p>
 
-            <p className="hero-date">
-              {new Date(`${weddingDetails.weddingDate}T00:00:00`).toLocaleDateString('en-GB', {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric'
-              })}
-            </p>
 
-            <p className="hero-day">
-              {new Date(`${weddingDetails.weddingDate}T00:00:00`).toLocaleDateString('en-GB', {
-                weekday: 'long'
-              })}
-            </p>
-
-            <p className="venue-name">
-              {weddingDetails.events.find(
-                (event) => event.type === 'wedding'
-              )?.venue}
-            </p>
 
             <button className="invite-button">
               {weddingDetails.website.saveDateButton}
             </button>
           </div>
         </section>
+
+        {/* Scratch to Reveal Wedding Date */}
+        <ScratchCard
+          weddingDate={weddingDetails.weddingDate}
+          weddingTime={weddingDetails.weddingTime}
+        />
+
 
         {/* Event Schedule */}
         <div className="section-divider">✦　❖　✦</div>
@@ -275,11 +294,19 @@ if (selectedTemplate === 'modernLuxury') {
                 </p>
 
                 {(event.type === 'wedding' || event.type === 'reception') && (
-                  <div className="scroll-hint">
+                  <button
+                    type="button"
+                    className="scroll-hint"
+                    onClick={() => {
+                      document.getElementById('venue-section')?.scrollIntoView({
+                        behavior: 'smooth'
+                      });
+                    }}
+                  >
                     <span>{weddingDetails.website.directionsLabel}</span>
                     <span className="down-arrow">↓</span>
                     <small>{weddingDetails.website.directionsHint}</small>
-                  </div>
+                  </button>
                 )}
               </div>
             ))}
@@ -294,10 +321,13 @@ if (selectedTemplate === 'modernLuxury') {
           weddingTime={weddingDetails.weddingTime}
         />
 
+
+
+
         {/* Venue */}
 
         <div className="section-divider">✦　❖　✦</div>
-        <section className="venue">
+        <section className="venue" id="venue-section">
           <div className="venue-heading">
             <p className="welcome-text">
               {weddingDetails.website.venueWelcome}

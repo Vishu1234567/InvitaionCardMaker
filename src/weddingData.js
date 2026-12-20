@@ -6,7 +6,7 @@ export const weddingDetails = {
   bride: 'Vaishnavi',
 
   weddingDate: '2027-02-28',
-  weddingTime: '11:00 AM',
+  weddingTime: '11:39 AM',
 
   invitationMessage:
     'We joyfully invite you to celebrate the beginning of our forever.',
@@ -53,7 +53,7 @@ export const weddingDetails = {
       name: 'Wedding Ceremony',
       icon: '💍',
       date: '2027-02-28',
-      time: '11:00 AM',
+      time: '11:39 AM',
       venueId: 1,
       type: 'wedding'
     },
